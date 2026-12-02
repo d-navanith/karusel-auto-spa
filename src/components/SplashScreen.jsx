@@ -30,7 +30,7 @@ const GAUGE_TICKS = Array.from({ length: 25 }, (_, i) => {
   };
 });
 
-export default function SplashScreen({ onComplete }) {
+export default function SplashScreen({ onRevealStart, onComplete }) {
   const [phase, setPhase] = useState('intro'); // 'intro' -> 'splitting' -> unmounted
   const [percent, setPercent] = useState(0);
 
@@ -51,9 +51,10 @@ export default function SplashScreen({ onComplete }) {
     };
     rafId = requestAnimationFrame(tick);
 
-    // Trigger dual-shutter bay door split reveal at 2.55s
+    // Trigger dual-shutter bay door split reveal at 2.55s and cue Hero entrance
     const splitTimer = window.setTimeout(() => {
       setPhase('splitting');
+      onRevealStart?.();
     }, 2550);
 
     // Unmount cleanly once shutters finish opening (2.55s + 0.68s)
@@ -67,7 +68,7 @@ export default function SplashScreen({ onComplete }) {
       window.clearTimeout(splitTimer);
       window.clearTimeout(doneTimer);
     };
-  }, [onComplete]);
+  }, [onRevealStart, onComplete]);
 
   if (phase === 'done') return null;
 

@@ -1,20 +1,22 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { Gem, ShieldCheck, Star } from 'lucide-react';
+import { MaskedLineReveal, AnimatedStatNumber, LUXURY_EASE } from './MotionPrimitives';
 
-export default function HeroSection({ onOpenBooking, onScrollTo }) {
+export default function HeroSection({ onOpenBooking, onScrollTo, heroReady = true }) {
   const containerRef = useRef(null);
+  const prefersReduced = useReducedMotion();
 
-  // Smooth scroll-linked parallax physics (subtle on desktop)
+  // Smooth scroll-linked parallax physics (restrained, disabled under reduced motion)
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end start']
   });
 
-  const carY = useTransform(scrollYProgress, [0, 1], [0, 70]);
-  const carScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
-  const contentY = useTransform(scrollYProgress, [0, 0.72], [0, -24]);
+  const carY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : 70]);
+  const carScale = useTransform(scrollYProgress, [0, 1], [1, prefersReduced ? 1 : 1.05]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, prefersReduced ? 1 : 0]);
+  const contentY = useTransform(scrollYProgress, [0, 0.72], [0, prefersReduced ? 0 : -24]);
 
   return (
     <section
@@ -22,11 +24,14 @@ export default function HeroSection({ onOpenBooking, onScrollTo }) {
       ref={containerRef}
       className="relative md:min-h-[640px] lg:min-h-screen pt-[60px] md:pt-24 pb-10 md:pb-12 flex flex-col justify-start md:justify-center overflow-hidden bg-[#050608]"
     >
-      {/* Responsive Studio Video:
+      {/* Responsive Studio Video with Smooth Clip-Path Opening Reveal & Slow Cinematic Zoom:
           - Mobile (< md): True 16:9 widescreen uncropped video showing full Porsche, foam cannon & studio lights
           - Tablet & Desktop (md+): Full-bleed cinematic studio background with smooth scroll parallax */}
       <motion.div
         style={{ y: carY, scale: carScale }}
+        initial={prefersReduced ? false : { clipPath: 'inset(3% 0% 3% 0%)', opacity: 0.7 }}
+        animate={heroReady ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 } : undefined}
+        transition={{ duration: 1.05, ease: LUXURY_EASE }}
         className="relative w-full aspect-video md:aspect-auto md:absolute md:inset-0 pointer-events-none select-none z-0 overflow-hidden bg-[#050608]"
       >
         <video
@@ -36,7 +41,7 @@ export default function HeroSection({ onOpenBooking, onScrollTo }) {
           playsInline
           preload="auto"
           poster="/images/red_theme/vid_frame_01.jpg"
-          className="w-full h-full object-cover object-center opacity-100 brightness-110 contrast-105 saturate-110 transition-all duration-700"
+          className="w-full h-full object-cover object-center opacity-100 brightness-110 contrast-105 saturate-110 animate-hero-zoom"
         >
           <source src="/videos/hero-red-video.mp4" type="video/mp4" />
           <img
@@ -182,22 +187,21 @@ export default function HeroSection({ onOpenBooking, onScrollTo }) {
         style={{ opacity: contentOpacity, y: contentY }}
         className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 w-full flex flex-col items-center text-center -mt-4 md:mt-0 md:my-auto pt-2 md:pt-28 lg:pt-40 xl:pt-48"
       >
-        {/* Pure White Centered 2-Line Headline */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="font-heading font-extrabold text-[2.5rem] sm:text-6xl md:text-[4.5rem] lg:text-[5.75rem] xl:text-[6.5rem] tracking-tight leading-[0.95] uppercase text-white drop-shadow-[0_6px_32px_rgba(0,0,0,0.95)] mb-3.5 sm:mb-4 lg:mb-5"
-        >
-          <span className="block">DETAILING</span>
-          <span className="block">DONE RIGHT.</span>
-        </motion.h1>
+        {/* Pure White Centered 2-Line Headline with Klausen-Style Editorial Line Mask Reveal */}
+        <h1 className="font-heading font-extrabold text-[2.5rem] sm:text-6xl md:text-[4.5rem] lg:text-[5.75rem] xl:text-[6.5rem] tracking-tight leading-[0.95] uppercase text-white drop-shadow-[0_6px_32px_rgba(0,0,0,0.95)] mb-3.5 sm:mb-4 lg:mb-5">
+          <MaskedLineReveal immediate ready={heroReady} delay={0.12} duration={0.85}>
+            DETAILING
+          </MaskedLineReveal>
+          <MaskedLineReveal immediate ready={heroReady} delay={0.24} duration={0.85}>
+            DONE RIGHT.
+          </MaskedLineReveal>
+        </h1>
 
         {/* Centered Subtitle */}
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+          animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          transition={{ duration: 0.8, delay: 0.36, ease: LUXURY_EASE }}
           className="max-w-3xl text-xs sm:text-sm md:text-base lg:text-lg text-zinc-100 font-normal leading-relaxed mb-5 sm:mb-6 drop-shadow-[0_2px_14px_rgba(0,0,0,0.98)]"
         >
           The most advanced integrated car wash and cosmetic center in Timisoara. 32m German
@@ -207,37 +211,37 @@ export default function HeroSection({ onOpenBooking, onScrollTo }) {
 
         {/* Centered Dual Action Buttons */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
+          initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+          animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          transition={{ duration: 0.8, delay: 0.48, ease: LUXURY_EASE }}
           className="flex flex-wrap items-center justify-center gap-3 sm:gap-5"
         >
           <button
             onClick={onOpenBooking}
-            className="px-6 py-3 sm:px-9 sm:py-3.5 lg:px-11 lg:py-4 rounded-full text-xs sm:text-sm lg:text-base font-heading font-bold uppercase tracking-wider bg-[#e5191f] hover:bg-[#ff2a1a] text-white shadow-[0_0_24px_rgba(229,25,31,0.55)] hover:shadow-[0_0_32px_rgba(255,42,26,0.8)] transition-all duration-300"
+            className="px-6 py-3 sm:px-9 sm:py-3.5 lg:px-11 lg:py-4 rounded-full text-xs sm:text-sm lg:text-base font-heading font-bold uppercase tracking-wider bg-[#e5191f] hover:bg-[#ff2a1a] hover:-translate-y-0.5 text-white shadow-[0_0_24px_rgba(229,25,31,0.55)] hover:shadow-[0_0_32px_rgba(255,42,26,0.8)] transition-all duration-300"
           >
             SEE PACKAGES
           </button>
 
           <button
             onClick={() => onScrollTo('pachete')}
-            className="px-6 py-3 sm:px-9 sm:py-3.5 lg:px-11 lg:py-4 rounded-full text-xs sm:text-sm lg:text-base font-heading font-bold uppercase tracking-wider border border-[#e5191f] text-[#ff2a1a] bg-black/30 backdrop-blur-sm hover:bg-[#e5191f]/15 transition-all duration-300"
+            className="px-6 py-3 sm:px-9 sm:py-3.5 lg:px-11 lg:py-4 rounded-full text-xs sm:text-sm lg:text-base font-heading font-bold uppercase tracking-wider border border-[#e5191f] text-[#ff2a1a] bg-black/30 backdrop-blur-sm hover:bg-[#e5191f]/15 hover:-translate-y-0.5 transition-all duration-300"
           >
             SEE PACKAGES
           </button>
         </motion.div>
       </motion.div>
 
-      {/* Right-Corner Minimalist Luxury Stat Column (Icon → Number → Uppercase Label) */}
+      {/* Right-Corner Minimalist Luxury Stat Column (Icon → Animated Number → Uppercase Label) */}
       <motion.div
         style={{ opacity: contentOpacity }}
         className="relative lg:absolute lg:right-10 xl:right-14 lg:top-[56%] lg:-translate-y-1/2 z-20 mt-8 md:mt-10 lg:mt-0 px-4 sm:px-6 lg:px-0 grid grid-cols-3 lg:flex lg:flex-col lg:items-start gap-2 sm:gap-6 lg:gap-9 w-full lg:w-auto max-w-xl mx-auto lg:max-w-none lg:mx-0"
       >
         {/* Stat 1: Diamond + 10+ / YEARS EXPERIENCE */}
         <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.65, delay: 0.35 }}
+          initial={prefersReduced ? false : { opacity: 0, x: 24 }}
+          animate={heroReady ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }}
+          transition={{ duration: 0.75, delay: 0.45, ease: LUXURY_EASE }}
           className="flex flex-col items-center lg:items-start text-center lg:text-left drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]"
         >
           <Gem
@@ -245,7 +249,7 @@ export default function HeroSection({ onOpenBooking, onScrollTo }) {
             strokeWidth={1.4}
           />
           <div className="font-heading font-semibold text-xl sm:text-3xl text-white tracking-wide leading-none">
-            10+
+            <AnimatedStatNumber target={10} suffix="+" duration={1200} ready={heroReady} />
           </div>
           <div className="text-[9px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-zinc-300 mt-1.5 font-medium">
             YEARS EXPERIENCE
@@ -254,9 +258,9 @@ export default function HeroSection({ onOpenBooking, onScrollTo }) {
 
         {/* Stat 2: ShieldCheck + 50,000+ / VEHICLES DETAILED */}
         <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.65, delay: 0.45 }}
+          initial={prefersReduced ? false : { opacity: 0, x: 24 }}
+          animate={heroReady ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }}
+          transition={{ duration: 0.75, delay: 0.57, ease: LUXURY_EASE }}
           className="flex flex-col items-center lg:items-start text-center lg:text-left drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]"
         >
           <ShieldCheck
@@ -264,7 +268,7 @@ export default function HeroSection({ onOpenBooking, onScrollTo }) {
             strokeWidth={1.4}
           />
           <div className="font-heading font-semibold text-xl sm:text-3xl text-white tracking-wide leading-none">
-            50,000+
+            <AnimatedStatNumber target={50000} suffix="+" useGrouping duration={1500} ready={heroReady} />
           </div>
           <div className="text-[9px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-zinc-300 mt-1.5 font-medium">
             VEHICLES DETAILED
@@ -273,9 +277,9 @@ export default function HeroSection({ onOpenBooking, onScrollTo }) {
 
         {/* Stat 3: Outline Star + 4.9 / GOOGLE REVIEWS */}
         <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.65, delay: 0.55 }}
+          initial={prefersReduced ? false : { opacity: 0, x: 24 }}
+          animate={heroReady ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }}
+          transition={{ duration: 0.75, delay: 0.69, ease: LUXURY_EASE }}
           className="flex flex-col items-center lg:items-start text-center lg:text-left drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]"
         >
           <Star
@@ -283,7 +287,7 @@ export default function HeroSection({ onOpenBooking, onScrollTo }) {
             strokeWidth={1.4}
           />
           <div className="font-heading font-semibold text-xl sm:text-3xl text-white tracking-wide leading-none">
-            4.9
+            <AnimatedStatNumber target={4.9} decimals={1} duration={1300} ready={heroReady} />
           </div>
           <div className="text-[9px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-zinc-300 mt-1.5 font-medium">
             GOOGLE REVIEWS

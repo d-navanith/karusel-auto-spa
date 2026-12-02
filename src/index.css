@@ -135,8 +135,46 @@
   will-change: transform;
 }
 
+/* Klausen-inspired precision nav link crimson underline */
+.nav-link-cinematic {
+  position: relative;
+}
+.nav-link-cinematic::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, #ff2a1a, #ff5a47);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 10px rgba(255, 42, 26, 0.7);
+}
+.nav-link-cinematic:hover::after,
+.nav-link-cinematic.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Slow restrained cinematic hero background breathing zoom */
+@keyframes heroSlowZoom {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+.animate-hero-zoom {
+  animation: heroSlowZoom 22s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-spin-slow {
-    animation: none;
+  .animate-spin-slow,
+  .animate-hero-zoom,
+  .animate-ticker,
+  .animate-logo-marquee,
+  .animate-pulse-glow {
+    animation: none !important;
   }
 }

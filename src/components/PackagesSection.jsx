@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Check, Clock, ArrowUpRight } from 'lucide-react';
+import { MaskedLineReveal, EditorialReveal, LUXURY_EASE } from './MotionPrimitives';
 
 export default function PackagesSection({ onOpenBooking }) {
   const [vehicleType, setVehicleType] = useState('turism');
+  const prefersReduced = useReducedMotion();
 
   const packages = [
     {
@@ -52,34 +54,34 @@ export default function PackagesSection({ onOpenBooking }) {
   return (
     <section id="pachete" className="py-24 bg-[#040507] relative">
       <div className="max-w-7xl mx-auto px-6">
-        {/* Section Header with Framer Motion reveal */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-3xl mx-auto mb-12"
-        >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff2a1a]/15 border border-[#ff2a1a]/40 text-[10px] font-mono font-bold text-[#ff2a1a] uppercase tracking-widest mb-3">
-            PACHETE SPĂLĂTORIE TUNEL & PORTAL
-          </div>
+        {/* Section Header with Editorial Masked Headline */}
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <EditorialReveal direction="up" distance={16}>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff2a1a]/15 border border-[#ff2a1a]/40 text-[10px] font-mono font-bold text-[#ff2a1a] uppercase tracking-widest mb-3">
+              PACHETE SPĂLĂTORIE TUNEL & PORTAL
+            </div>
+          </EditorialReveal>
           <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight text-white">
-            Tarife Transparente, Rezultate Impecabile
+            <MaskedLineReveal delay={0.08}>Tarife Transparente, Rezultate Impecabile</MaskedLineReveal>
           </h2>
-          <p className="text-sm text-zinc-400 mt-3 leading-relaxed">
-            Alege categoria autovehiculului tău pentru a vizualiza prețurile exacte.
-          </p>
+          <EditorialReveal direction="up" delay={0.16} distance={14}>
+            <p className="text-sm text-zinc-400 mt-3 leading-relaxed">
+              Alege categoria autovehiculului tău pentru a vizualiza prețurile exacte.
+            </p>
+          </EditorialReveal>
 
           {/* Happy Hours Banner Highlight */}
-          <div className="mt-6 inline-flex items-center gap-3 px-5 py-2.5 rounded-2xl glass-panel border border-[#ff2a1a]/30 text-xs">
-            <Clock className="w-4 h-4 text-[#ff2a1a] shrink-0" />
-            <span className="text-zinc-200">
-              <strong className="text-[#ff2a1a]">HAPPY HOURS:</strong> Luni - Vineri între <strong>08:00 - 11:00</strong> & <strong>19:00 - 22:00</strong> beneficiezi de <strong>-10 LEI reducere</strong> la spălările automate!
-            </span>
-          </div>
+          <EditorialReveal direction="up" delay={0.22} distance={14}>
+            <div className="mt-6 inline-flex items-center gap-3 px-5 py-2.5 rounded-2xl glass-panel border border-[#ff2a1a]/30 text-xs">
+              <Clock className="w-4 h-4 text-[#ff2a1a] shrink-0" />
+              <span className="text-zinc-200">
+                <strong className="text-[#ff2a1a]">HAPPY HOURS:</strong> Luni - Vineri între <strong>08:00 - 11:00</strong> & <strong>19:00 - 22:00</strong> beneficiezi de <strong>-10 LEI reducere</strong> la spălările automate!
+              </span>
+            </div>
+          </EditorialReveal>
 
           {/* Vehicle Category Switcher */}
-          <div className="flex items-center justify-center gap-2 mt-8">
+          <EditorialReveal direction="up" delay={0.28} distance={14} className="flex flex-wrap items-center justify-center gap-2 mt-8">
             {[
               { id: 'turism', label: 'Autoturism' },
               { id: 'suv', label: 'SUV / Crossover / 4x4' },
@@ -97,20 +99,20 @@ export default function PackagesSection({ onOpenBooking }) {
                 {v.label}
               </button>
             ))}
-          </div>
-        </motion.div>
+          </EditorialReveal>
+        </div>
 
-        {/* Pricing Cards with Staggered reveal */}
+        {/* Pricing Cards with Choreographed Staggered Reveal */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
           {packages.map((pkg, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 40 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 36 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.7, delay: idx * 0.15, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -8, transition: { duration: 0.25 } }}
-              className={`rounded-3xl p-8 transition-colors flex flex-col justify-between ${
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.78, delay: idx * 0.14, ease: LUXURY_EASE }}
+              whileHover={prefersReduced ? undefined : { y: -6, transition: { duration: 0.28, ease: LUXURY_EASE } }}
+              className={`group rounded-3xl p-8 transition-colors flex flex-col justify-between ${
                 pkg.highlight
                   ? 'glass-panel-red border-2 border-[#ff2a1a] shadow-[0_0_50px_rgba(255,42,26,0.25)] md:scale-105 z-10'
                   : 'glass-panel border border-white/10 hover:border-white/20'
@@ -129,9 +131,15 @@ export default function PackagesSection({ onOpenBooking }) {
                 </div>
 
                 <div className="my-6">
-                  <span className="font-heading font-black text-4xl sm:text-5xl text-white">
+                  <motion.span
+                    key={pkg.price}
+                    initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, ease: LUXURY_EASE }}
+                    className="inline-block font-heading font-black text-4xl sm:text-5xl text-white tabular-nums"
+                  >
                     {pkg.price}
-                  </span>
+                  </motion.span>
                   <span className="text-zinc-500 text-xs ml-2">/ spălare cu TVA</span>
                 </div>
 
@@ -158,7 +166,7 @@ export default function PackagesSection({ onOpenBooking }) {
                 }`}
               >
                 <span>Alege Acest Pachet</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
             </motion.div>
           ))}

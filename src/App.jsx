@@ -33,6 +33,7 @@ export default function App() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [isReviewsOpen, setIsReviewsOpen] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
+  const [heroReady, setHeroReady] = useState(false);
   const lenisRef = useRef(null);
 
   // Buttery Smooth Momentum Scrolling with Lenis (Klausen & luxury standards)
@@ -85,7 +86,15 @@ export default function App() {
     <BrowserRouter>
       <div className="min-h-screen bg-[#050608] text-zinc-100 flex flex-col relative selection:bg-[#ff2a1a] selection:text-white">
         {/* Cinematic 3-Second Brand Construction Splash Intro */}
-        {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
+        {showSplash && (
+          <SplashScreen
+            onRevealStart={() => setHeroReady(true)}
+            onComplete={() => {
+              setHeroReady(true);
+              setShowSplash(false);
+            }}
+          />
+        )}
 
         {/* Scroll To Top helper on route changes */}
         <ScrollToTop lenisRef={lenisRef} />
@@ -121,6 +130,7 @@ export default function App() {
                   onOpenBooking={() => setIsBookingOpen(true)}
                   onOpenFacturare={() => setIsFacturareOpen(true)}
                   onScrollTo={handleScrollTo}
+                  heroReady={heroReady}
                 />
               } 
             />
@@ -213,6 +223,7 @@ export default function App() {
                   onOpenBooking={() => setIsBookingOpen(true)}
                   onOpenFacturare={() => setIsFacturareOpen(true)}
                   onScrollTo={handleScrollTo}
+                  heroReady={heroReady}
                 />
               } 
             />

@@ -1,11 +1,54 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { ArrowLeftRight, Sparkles, ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { MaskedLineReveal, EditorialReveal } from './MotionPrimitives';
 
 export default function BeforeAfterGallery({ onOpenBooking }) {
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const [activeTab, setActiveTab] = useState(0);
   const containerRef = useRef(null);
+  const sectionRef = useRef(null);
+  const userInteractedRef = useRef(false);
+  const prefersReduced = useReducedMotion();
+
+  // One-time subtle slider teaser sweep when scrolled into view so visitors immediately notice interactivity
+  useEffect(() => {
+    if (prefersReduced || !sectionRef.current || !('IntersectionObserver' in window)) return;
+    let rafId = 0;
+    let hasRun = false;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !hasRun && !userInteractedRef.current) {
+          hasRun = true;
+          const start = performance.now();
+          const duration = 1250;
+          const animateTease = (now) => {
+            if (userInteractedRef.current) return;
+            const t = Math.min(1, (now - start) / duration);
+            // Smooth sine wave: 50% -> 38% -> 62% -> 50%
+            const offset = Math.sin(t * Math.PI * 2) * 11 * (1 - t * 0.25);
+            setSliderPosition(50 - offset);
+            if (t < 1) {
+              rafId = requestAnimationFrame(animateTease);
+            } else {
+              setSliderPosition(50);
+            }
+          };
+          rafId = requestAnimationFrame(animateTease);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(sectionRef.current);
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
+  }, [prefersReduced]);
 
   const cases = [
     {
@@ -43,6 +86,7 @@ export default function BeforeAfterGallery({ onOpenBooking }) {
   const currentCase = cases[activeTab];
 
   const handleMove = (clientX) => {
+    userInteractedRef.current = true;
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
@@ -60,27 +104,31 @@ export default function BeforeAfterGallery({ onOpenBooking }) {
   };
 
   return (
-    <section className="py-24 bg-[#050608] relative border-t border-white/5 overflow-hidden">
+    <section ref={sectionRef} className="py-24 bg-[#050608] relative border-t border-white/5 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        {/* Header */}
+        {/* Header with Editorial Masked Title */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff2a1a]/15 border border-[#ff2a1a]/30 text-[10px] font-mono font-bold text-[#ff2a1a] uppercase tracking-widest mb-3">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#ff2a1a]" />
-            <span>TRANSFORMĂRI VIZIBILE</span>
-          </div>
+          <EditorialReveal direction="up" distance={16}>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff2a1a]/15 border border-[#ff2a1a]/30 text-[10px] font-mono font-bold text-[#ff2a1a] uppercase tracking-widest mb-3">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#ff2a1a]" />
+              <span>TRANSFORMĂRI VIZIBILE</span>
+            </div>
+          </EditorialReveal>
           <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight text-white">
-            Before & After Results
+            <MaskedLineReveal delay={0.08}>Before & After Results</MaskedLineReveal>
           </h2>
-          <p className="text-xs text-zinc-400 mt-2 max-w-lg mx-auto">
-            Trage de cursorul interactiv stânga-dreapta pentru a compara finisajele brute cu rezultatele tratamentelor profesionale Karusel.
-          </p>
+          <EditorialReveal direction="up" delay={0.16} distance={14}>
+            <p className="text-xs text-zinc-400 mt-2 max-w-lg mx-auto">
+              Trage de cursorul interactiv stânga-dreapta pentru a compara finisajele brute cu rezultatele tratamentelor profesionale Karusel.
+            </p>
+          </EditorialReveal>
 
           {/* Switcher */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
+          <EditorialReveal direction="up" delay={0.24} distance={16} className="flex flex-wrap items-center justify-center gap-2 mt-8">
             {cases.map((c) => (
               <button
                 key={c.id}
-                onClick={() => { setActiveTab(c.id); setSliderPosition(50); }}
+                onClick={() => { userInteractedRef.current = true; setActiveTab(c.id); setSliderPosition(50); }}
                 className={`px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 ${
                   activeTab === c.id
                     ? 'bg-[#ff2a1a] text-white shadow-[0_0_20px_rgba(255,42,26,0.5)]'
@@ -90,14 +138,14 @@ export default function BeforeAfterGallery({ onOpenBooking }) {
                 {c.category}
               </button>
             ))}
-          </div>
+          </EditorialReveal>
         </div>
 
         {/* Interactive Comparison Container */}
-        <div className="max-w-4xl mx-auto">
+        <EditorialReveal direction="scale" delay={0.12} className="max-w-4xl mx-auto">
           <div
             ref={containerRef}
-            onMouseDown={() => setIsDragging(true)}
+            onMouseDown={() => { userInteractedRef.current = true; setIsDragging(true); }}
             onMouseUp={() => setIsDragging(false)}
             onMouseLeave={() => setIsDragging(false)}
             onMouseMove={handleMouseMove}
@@ -108,6 +156,8 @@ export default function BeforeAfterGallery({ onOpenBooking }) {
             <img
               src={currentCase.afterImg}
               alt="After"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover pointer-events-none"
             />
 
@@ -119,6 +169,8 @@ export default function BeforeAfterGallery({ onOpenBooking }) {
               <img
                 src={currentCase.beforeImg}
                 alt="Before"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover max-w-none"
                 style={{ width: containerRef.current ? `${containerRef.current.clientWidth}px` : '100%', height: '100%' }}
               />
@@ -167,13 +219,13 @@ export default function BeforeAfterGallery({ onOpenBooking }) {
             </div>
             <button
               onClick={onOpenBooking}
-              className="px-5 py-2.5 rounded-full bg-[#ff2a1a] hover:bg-[#ff3b30] text-white font-heading font-black text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-[0_0_15px_rgba(255,42,26,0.4)] transition-all shrink-0"
+              className="group px-5 py-2.5 rounded-full bg-[#ff2a1a] hover:bg-[#ff3b30] text-white font-heading font-black text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-[0_0_15px_rgba(255,42,26,0.4)] transition-all shrink-0"
             >
               <span>PROGRAMEAZĂ</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>
-        </div>
+        </EditorialReveal>
 
       </div>
     </section>

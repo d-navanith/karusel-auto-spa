@@ -1,17 +1,12 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { 
   MapPin, 
   Phone, 
-  Mail, 
-  Clock, 
   Send, 
   CheckCircle2, 
-  FileText, 
-  Navigation, 
-  ArrowUpRight,
-  Sparkles
+  FileText
 } from 'lucide-react';
+import { MaskedLineReveal, EditorialReveal, CinematicImageMask } from './MotionPrimitives';
 
 export default function ContactSection({ onOpenFacturare }) {
   const [formSent, setFormSent] = useState(false);
@@ -34,35 +29,47 @@ export default function ContactSection({ onOpenFacturare }) {
         
         {/* Section Header matching mockup slice 7 */}
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff2a1a]/15 border border-[#ff2a1a]/30 text-[10px] font-mono font-bold text-[#ff2a1a] uppercase tracking-widest mb-3">
-            <MapPin className="w-3.5 h-3.5 text-[#ff2a1a]" />
-            <span>LOCAȚIE & DISPECERAT</span>
-          </div>
+          <EditorialReveal direction="up" distance={16}>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff2a1a]/15 border border-[#ff2a1a]/30 text-[10px] font-mono font-bold text-[#ff2a1a] uppercase tracking-widest mb-3">
+              <MapPin className="w-3.5 h-3.5 text-[#ff2a1a]" />
+              <span>LOCAȚIE & DISPECERAT</span>
+            </div>
+          </EditorialReveal>
           <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight text-white mb-2">
-            Connect with Karusel Auto Spa
+            <MaskedLineReveal delay={0.08}>Connect with Karusel Auto Spa</MaskedLineReveal>
           </h2>
-          <p className="text-xs sm:text-sm text-zinc-400">
-            Find us in Timișoara, Calea Șagului 203 or send us a quick inquiry below.
-          </p>
+          <EditorialReveal direction="up" delay={0.16} distance={14}>
+            <p className="text-xs sm:text-sm text-zinc-400">
+              Find us in Timișoara, Calea Șagului 203 or send us a quick inquiry below.
+            </p>
+          </EditorialReveal>
         </div>
 
         {/* Two-Column Layout matching mockup */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Left Column: Night Photo & Fast Contact Info */}
-          <div className="lg:col-span-6 flex flex-col justify-between rounded-3xl overflow-hidden glass-panel border border-white/10 bg-black">
-            {/* Night Exterior Photo */}
+          <EditorialReveal direction="left" distance={26} className="lg:col-span-6 flex flex-col justify-between rounded-3xl overflow-hidden glass-panel border border-white/10 bg-black">
+            {/* Night Exterior Photo with Masked Reveal & Restrained Desktop Parallax */}
             <div className="relative h-64 sm:h-72 w-full overflow-hidden">
-              <img 
-                src="/images/red_theme/Gemini_Generated_Image_oshvdboshvdboshv.jpg" 
-                alt="Karusel Complex Night" 
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover filter brightness-95 contrast-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
+              <CinematicImageMask
+                direction="up"
+                parallax
+                parallaxStrength={6}
+                duration={1.0}
+                className="w-full h-full"
+              >
+                <img 
+                  src="/images/red_theme/Gemini_Generated_Image_oshvdboshvdboshv.jpg" 
+                  alt="Karusel Complex Night" 
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover filter brightness-95 contrast-105"
+                />
+              </CinematicImageMask>
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent pointer-events-none" />
               
-              <div className="absolute top-4 left-4">
+              <div className="absolute top-4 left-4 pointer-events-none z-10">
                 <span className="px-3 py-1 rounded-full bg-black/80 border border-[#ff2a1a]/50 text-[10px] font-mono font-bold text-[#ff2a1a] uppercase tracking-wider backdrop-blur-md">
                   CALEA ȘAGULUI 203 • TIMIȘOARA
                 </span>
@@ -111,10 +118,10 @@ export default function ContactSection({ onOpenFacturare }) {
                 </button>
               </div>
             </div>
-          </div>
+          </EditorialReveal>
 
           {/* Right Column: Sleek Modern Contact Form */}
-          <div className="lg:col-span-6 p-8 sm:p-10 rounded-3xl glass-panel border border-white/10 flex flex-col justify-between">
+          <EditorialReveal direction="right" distance={26} delay={0.12} className="lg:col-span-6 p-8 sm:p-10 rounded-3xl glass-panel border border-white/10 flex flex-col justify-between">
             <div>
               <h3 className="font-heading font-black text-2xl text-white uppercase tracking-tight mb-1">
                 Trimite o Solicitare Rapidă
@@ -201,7 +208,7 @@ export default function ContactSection({ onOpenFacturare }) {
 
                   <button
                     type="submit"
-                    className="w-full py-4 rounded-2xl bg-[#ff2a1a] hover:bg-[#ff3b30] text-white font-heading font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,42,26,0.5)] transition-all"
+                    className="w-full py-4 rounded-2xl bg-[#ff2a1a] hover:bg-[#ff3b30] hover:-translate-y-0.5 text-white font-heading font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,42,26,0.5)] transition-all"
                   >
                     <Send className="w-4 h-4" />
                     <span>SEND MESSAGE</span>
@@ -209,7 +216,7 @@ export default function ContactSection({ onOpenFacturare }) {
                 </form>
               )}
             </div>
-          </div>
+          </EditorialReveal>
 
         </div>
 

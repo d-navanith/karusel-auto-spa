@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Maximize2, X, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { MaskedLineReveal, EditorialReveal, CinematicImageMask } from './MotionPrimitives';
 
 const GALLERY_ITEMS = [
   {
@@ -56,57 +57,73 @@ export default function StudioGallery({ onOpenBooking }) {
         {/* Section Header matching mockup */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff2a1a]/15 border border-[#ff2a1a]/30 text-[10px] font-mono font-bold text-[#ff2a1a] uppercase tracking-widest mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-[#ff2a1a]" />
-              <span>FACILITATE & ATMOSFERĂ</span>
-            </div>
+            <EditorialReveal direction="up" distance={16}>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff2a1a]/15 border border-[#ff2a1a]/30 text-[10px] font-mono font-bold text-[#ff2a1a] uppercase tracking-widest mb-3">
+                <Sparkles className="w-3.5 h-3.5 text-[#ff2a1a]" />
+                <span>FACILITATE & ATMOSFERĂ</span>
+              </div>
+            </EditorialReveal>
             <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight text-white">
-              Studio & Technology in Action
+              <MaskedLineReveal delay={0.08}>Studio & Technology in Action</MaskedLineReveal>
             </h2>
-            <p className="text-xs sm:text-sm text-zinc-400 mt-2 max-w-xl">
-              Real-time insight into our Timișoara automotive spa. Echipamente germane WashTec și atmosferă industrială de studio.
-            </p>
+            <EditorialReveal direction="up" delay={0.18} distance={14}>
+              <p className="text-xs sm:text-sm text-zinc-400 mt-2 max-w-xl">
+                Real-time insight into our Timișoara automotive spa. Echipamente germane WashTec și atmosferă industrială de studio.
+              </p>
+            </EditorialReveal>
           </div>
 
-          <Link
-            to="/gallery"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-panel border border-white/15 text-xs font-mono font-bold text-zinc-300 hover:text-white hover:border-[#ff2a1a] transition-colors"
-          >
-            <span>Vezi Toată Galeria</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#ff2a1a]" />
-          </Link>
+          <EditorialReveal direction="right" delay={0.15} distance={20}>
+            <Link
+              to="/gallery"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-panel border border-white/15 text-xs font-mono font-bold text-zinc-300 hover:text-white hover:border-[#ff2a1a] transition-colors"
+            >
+              <span>Vezi Toată Galeria</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#ff2a1a] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </EditorialReveal>
         </div>
 
-        {/* 5-Photo Mosaic Grid matching mockup */}
+        {/* 5-Photo Mosaic Grid with Editorial Masked Reveals & Featured Tile Parallax */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[240px]">
           {GALLERY_ITEMS.map((item, idx) => (
-            <motion.div
+            <div
               key={item.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
               onClick={() => setLightboxIndex(idx)}
-              className={`group relative rounded-2xl overflow-hidden border border-white/10 hover:border-[#ff2a1a]/60 cursor-pointer transition-all duration-300 bg-black ${item.span}`}
+              className={`group relative rounded-2xl overflow-hidden border border-white/10 hover:border-[#ff2a1a]/60 cursor-pointer transition-all duration-500 bg-black ${item.span}`}
             >
-              <img 
-                src={item.img} 
-                alt={item.title} 
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-85 group-hover:brightness-100"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+              <CinematicImageMask
+                direction={idx === 0 ? 'left' : 'up'}
+                delay={idx * 0.09}
+                duration={0.95}
+                parallax={idx === 0}
+                parallaxStrength={6}
+                className="w-full h-full"
+              >
+                <img 
+                  src={item.img} 
+                  alt={item.title} 
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-85 group-hover:brightness-100"
+                />
+              </CinematicImageMask>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent pointer-events-none" />
 
               {/* Hover Inspect Icon */}
-              <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
                 <div className="p-2 rounded-full bg-[#ff2a1a] text-white shadow-lg">
                   <Maximize2 className="w-3.5 h-3.5" />
                 </div>
               </div>
 
-              {/* Caption */}
-              <div className="absolute bottom-4 left-4 right-4">
+              {/* Caption revealed smoothly after photo mask settles */}
+              <EditorialReveal
+                direction="up"
+                delay={idx * 0.09 + 0.24}
+                distance={14}
+                className="absolute bottom-4 left-4 right-4 pointer-events-none"
+              >
                 <span className="text-[9px] font-mono font-bold text-[#ff2a1a] uppercase tracking-wider block mb-1">
                   {item.category}
                 </span>
@@ -116,8 +133,8 @@ export default function StudioGallery({ onOpenBooking }) {
                 <p className="text-[11px] text-zinc-300 line-clamp-1 mt-0.5">
                   {item.desc}
                 </p>
-              </div>
-            </motion.div>
+              </EditorialReveal>
+            </div>
           ))}
         </div>
 

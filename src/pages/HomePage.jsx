@@ -13,7 +13,7 @@ import ContactSection from '../components/ContactSection';
 const loadShowcase360 = () => import('../components/Showcase360');
 const Showcase360 = lazy(loadShowcase360);
 
-export default function HomePage({ onOpenBooking, onOpenFacturare, onScrollTo }) {
+export default function HomePage({ onOpenBooking, onOpenFacturare, onScrollTo, heroReady = true }) {
   // Defer mounting Three.js 360° Showcase briefly so Splash + Hero paint instantly first,
   // then load smoothly in the background during the 3-second splash intro
   const [mountShowcase, setMountShowcase] = useState(false);
@@ -33,6 +33,7 @@ export default function HomePage({ onOpenBooking, onOpenFacturare, onScrollTo })
         onOpenBooking={onOpenBooking}
         onScrollTo={onScrollTo}
         onSelectService={() => onScrollTo('servicii')}
+        heroReady={heroReady}
       />
 
       {/* 2. Brand Trust Bar & Prestige Marques Marquee */}

@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Play, Pause, Volume2, VolumeX, Sparkles, ArrowUpRight } from 'lucide-react';
+import { MaskedLineReveal, EditorialReveal, CinematicImageMask } from './MotionPrimitives';
 
 export default function VideoShowcase({ onOpenBooking }) {
   const [isPlaying, setIsPlaying] = useState(true);
@@ -53,22 +54,30 @@ export default function VideoShowcase({ onOpenBooking }) {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#ff2a1a]/10 blur-[130px] rounded-full pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Clean Section Title (Single Video) */}
-        <div className="mb-8 sm:mb-10 scroll-reveal">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff2a1a]/15 border border-[#ff2a1a]/40 text-[10px] font-mono font-bold text-[#ff2a1a] uppercase tracking-widest mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-[#ff2a1a]" />
-            <span>EXPERIENȚA VIZUALĂ KARUSEL</span>
-          </div>
+        {/* Clean Section Title (Single Video) with Editorial Masked Headline */}
+        <div className="mb-8 sm:mb-10">
+          <EditorialReveal direction="up" distance={16}>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ff2a1a]/15 border border-[#ff2a1a]/40 text-[10px] font-mono font-bold text-[#ff2a1a] uppercase tracking-widest mb-3">
+              <Sparkles className="w-3.5 h-3.5 text-[#ff2a1a]" />
+              <span>EXPERIENȚA VIZUALĂ KARUSEL</span>
+            </div>
+          </EditorialReveal>
           <h2 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight text-white">
-            Studio & Tehnologie în Acțiune
+            <MaskedLineReveal delay={0.08}>Studio & Tehnologie în Acțiune</MaskedLineReveal>
           </h2>
-          <p className="text-xs sm:text-sm text-zinc-400 mt-2 max-w-xl">
-            Descoperă culisele celui mai mare complex de spălătorie și cosmetică auto din vestul României prin materiale video de înaltă rezoluție.
-          </p>
+          <EditorialReveal direction="up" delay={0.18} distance={16}>
+            <p className="text-xs sm:text-sm text-zinc-400 mt-2 max-w-xl">
+              Descoperă culisele celui mai mare complex de spălătorie și cosmetică auto din vestul României prin materiale video de înaltă rezoluție.
+            </p>
+          </EditorialReveal>
         </div>
 
-        {/* Single Video Player Display Container */}
-        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden glass-panel border border-white/15 shadow-[0_0_60px_rgba(0,0,0,0.8)] scroll-reveal-scale">
+        {/* Single Video Player Display Container with Centered Cinematic Mask Reveal */}
+        <CinematicImageMask
+          direction="center"
+          duration={1.0}
+          className="rounded-2xl sm:rounded-3xl glass-panel border border-white/15 shadow-[0_0_60px_rgba(0,0,0,0.8)]"
+        >
           <div className="relative aspect-video md:aspect-[21/9] w-full bg-black group">
             {/* Single Studio Action Video (lazy-loaded on scroll proximity) */}
             <video
@@ -179,7 +188,7 @@ export default function VideoShowcase({ onOpenBooking }) {
               </button>
             </div>
           </div>
-        </div>
+        </CinematicImageMask>
       </div>
     </section>
   );

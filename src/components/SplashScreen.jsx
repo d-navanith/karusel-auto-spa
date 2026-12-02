@@ -20,16 +20,8 @@ export default function SplashScreen({ onComplete }) {
       setVisible(false);
     }, 3150);
 
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
-        setVisible(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-
     return () => {
       window.clearTimeout(timer);
-      window.removeEventListener('keydown', onKeyDown);
     };
   }, []);
 
@@ -41,10 +33,9 @@ export default function SplashScreen({ onComplete }) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.03 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          onClick={() => setVisible(false)}
           role="dialog"
           aria-label="Karusel Auto Spa Intro"
-          className="fixed inset-0 z-[120] bg-[#050608] flex items-center justify-center overflow-hidden select-none cursor-pointer"
+          className="fixed inset-0 z-[120] bg-[#050608] flex items-center justify-center overflow-hidden select-none"
         >
           {/* Ambient Crimson Studio Atmosphere */}
           <motion.div
@@ -383,18 +374,6 @@ export default function SplashScreen({ onComplete }) {
               Detailing Done Right
             </motion.p>
           </motion.div>
-
-          {/* Subtle Skip Hint (non-intrusive) */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setVisible(false);
-            }}
-            className="absolute bottom-6 right-6 z-20 px-3.5 py-1.5 rounded-full text-[10px] font-heading font-semibold uppercase tracking-[0.22em] text-zinc-400 hover:text-white border border-white/10 hover:border-[#ff2a1a]/60 bg-white/[0.03] backdrop-blur-sm transition-colors"
-          >
-            Skip
-          </button>
         </motion.div>
       )}
     </AnimatePresence>

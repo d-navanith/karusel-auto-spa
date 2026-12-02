@@ -56,6 +56,8 @@ export default function ContactSection({ onOpenFacturare }) {
               <img 
                 src="/images/red_theme/Gemini_Generated_Image_oshvdboshvdboshv.jpg" 
                 alt="Karusel Complex Night" 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover filter brightness-95 contrast-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />

@@ -1,10 +1,37 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Play, Pause, Volume2, VolumeX, Sparkles, ArrowUpRight } from 'lucide-react';
 
 export default function VideoShowcase({ onOpenBooking }) {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const sectionRef = useRef(null);
   const videoRef = useRef(null);
+
+  // Only start downloading & playing the studio video when approaching the viewport
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || !('IntersectionObserver' in window)) {
+      setShouldLoadVideo(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry.isIntersecting) {
+          setShouldLoadVideo(true);
+          if (videoRef.current && isPlaying) {
+            videoRef.current.play().catch(() => {});
+          }
+        } else if (videoRef.current && !videoRef.current.paused) {
+          videoRef.current.pause();
+        }
+      },
+      { rootMargin: '400px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isPlaying]);
 
   const togglePlay = () => {
     if (videoRef.current) {
@@ -21,7 +48,7 @@ export default function VideoShowcase({ onOpenBooking }) {
   };
 
   return (
-    <section className="py-16 sm:py-24 bg-[#030406] relative border-t border-white/5 overflow-hidden">
+    <section ref={sectionRef} className="py-16 sm:py-24 bg-[#030406] relative border-t border-white/5 overflow-hidden">
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#ff2a1a]/10 blur-[130px] rounded-full pointer-events-none"></div>
 
@@ -43,12 +70,13 @@ export default function VideoShowcase({ onOpenBooking }) {
         {/* Single Video Player Display Container */}
         <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden glass-panel border border-white/15 shadow-[0_0_60px_rgba(0,0,0,0.8)] scroll-reveal-scale">
           <div className="relative aspect-video md:aspect-[21/9] w-full bg-black group">
-            {/* Single Studio Action Video */}
+            {/* Single Studio Action Video (lazy-loaded on scroll proximity) */}
             <video
               ref={videoRef}
-              src="/videos/studio-action-red.mp4"
+              src={shouldLoadVideo ? '/videos/studio-action-red.mp4' : undefined}
               poster="/images/red_theme/Gemini_Generated_Image_dy8vkjdy8vkjdy8v.jpg"
-              autoPlay
+              preload={shouldLoadVideo ? 'metadata' : 'none'}
+              autoPlay={shouldLoadVideo}
               loop
               muted={isMuted}
               playsInline

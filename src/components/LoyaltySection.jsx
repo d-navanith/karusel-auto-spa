@@ -67,6 +67,8 @@ export default function LoyaltySection({ onOpenBooking }) {
               <img 
                 src="/images/red_theme/Gemini_Generated_Image_5d5owq5d5owq5d5o.jpg" 
                 alt="Karusel VIP Card Hand" 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover filter brightness-95 contrast-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent lg:hidden" />

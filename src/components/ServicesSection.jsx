@@ -104,6 +104,8 @@ export default function ServicesSection({ onOpenBooking }) {
               <img 
                 src="/images/red_theme/Gemini_Generated_Image_1989nz1989nz1989.jpg" 
                 alt="Active Foam Wash" 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-90 group-hover:brightness-100"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
@@ -122,6 +124,8 @@ export default function ServicesSection({ onOpenBooking }) {
               <img 
                 src="/images/red_theme/Gemini_Generated_Image_ukxiquukxiquukxi.jpg" 
                 alt="Paint Correction & Detailing" 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-90 group-hover:brightness-100"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
@@ -140,6 +144,8 @@ export default function ServicesSection({ onOpenBooking }) {
               <img 
                 src="/images/red_theme/Gemini_Generated_Image_3ir0ej3ir0ej3ir0.jpg" 
                 alt="SpaHub Interior" 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-90 group-hover:brightness-100"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
@@ -163,6 +169,8 @@ export default function ServicesSection({ onOpenBooking }) {
               <img 
                 src="/images/red_theme/Gemini_Generated_Image_rb53jhrb53jhrb53.jpg" 
                 alt="Karusel Neon Red Studio Sign" 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover filter brightness-105 contrast-110"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-zinc-950/80 md:block hidden" />
@@ -284,6 +292,8 @@ export default function ServicesSection({ onOpenBooking }) {
                             <img 
                               src={item.img} 
                               alt={item.title} 
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover filter brightness-90 contrast-105"
                             />
                           </div>

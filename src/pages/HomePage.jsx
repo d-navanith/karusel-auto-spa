@@ -1,8 +1,7 @@
-import React from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import HeroSection from '../components/HeroSection';
 import BrandTrustBar from '../components/BrandTrustBar';
 import ServicesSection from '../components/ServicesSection';
-import Showcase360 from '../components/Showcase360';
 import VideoShowcase from '../components/VideoShowcase';
 import BeforeAfterGallery from '../components/BeforeAfterGallery';
 import StudioGallery from '../components/StudioGallery';
@@ -10,7 +9,23 @@ import PackagesSection from '../components/PackagesSection';
 import LoyaltySection from '../components/LoyaltySection';
 import ContactSection from '../components/ContactSection';
 
+// Code-split Three.js 360° Studio Showcase so vendor-three (~626KB) + GLB never block initial paint
+const loadShowcase360 = () => import('../components/Showcase360');
+const Showcase360 = lazy(loadShowcase360);
+
 export default function HomePage({ onOpenBooking, onOpenFacturare, onScrollTo }) {
+  // Defer mounting Three.js 360° Showcase briefly so Splash + Hero paint instantly first,
+  // then load smoothly in the background during the 3-second splash intro
+  const [mountShowcase, setMountShowcase] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      loadShowcase360();
+      setMountShowcase(true);
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <div>
       {/* 1. Hero Section with Parallax & Video Background */}
@@ -29,9 +44,15 @@ export default function HomePage({ onOpenBooking, onOpenFacturare, onScrollTo })
       />
 
       {/* 4. 360° Scroll-Driven Showcase (Placed Below Services as specified) */}
-      <Showcase360 
-        onOpenBooking={onOpenBooking}
-      />
+      {mountShowcase ? (
+        <Suspense fallback={<section id="showcase-360" className="w-full h-[100svh] bg-[#050608]" />}>
+          <Showcase360 
+            onOpenBooking={onOpenBooking}
+          />
+        </Suspense>
+      ) : (
+        <section id="showcase-360" className="w-full h-[100svh] bg-[#050608]" />
+      )}
 
       {/* 5. Video Showcase Section (Studio & Tehnologie în Acțiune) */}
       <div id="video-showcase">

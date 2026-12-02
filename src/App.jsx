@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Lenis from 'lenis';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import gsap from 'gsap';
@@ -8,21 +8,23 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from './components/Navbar';
 import SocialRail from './components/SocialRail';
 import Footer from './components/Footer';
-import FacturareModal from './components/FacturareModal';
-import BookingModal from './components/BookingModal';
-import ReviewsModal from './components/ReviewsModal';
 import CursorGlow from './components/CursorGlow';
 import ScrollToTop from './components/ScrollToTop';
 import SplashScreen from './components/SplashScreen';
 
-// Dedicated Pages
+// Primary Home Page (loaded eagerly for instant first paint)
 import HomePage from './pages/HomePage';
-import ServicesPage from './pages/ServicesPage';
-import VideoPage from './pages/VideoPage';
-import GalleryPage from './pages/GalleryPage';
-import PricesPage from './pages/PricesPage';
-import VipCardPage from './pages/VipCardPage';
-import ContactPage from './pages/ContactPage';
+
+// Code-split Secondary Pages & Modals (loaded on demand to keep initial bundle lean)
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const VideoPage = lazy(() => import('./pages/VideoPage'));
+const GalleryPage = lazy(() => import('./pages/GalleryPage'));
+const PricesPage = lazy(() => import('./pages/PricesPage'));
+const VipCardPage = lazy(() => import('./pages/VipCardPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const FacturareModal = lazy(() => import('./components/FacturareModal'));
+const BookingModal = lazy(() => import('./components/BookingModal'));
+const ReviewsModal = lazy(() => import('./components/ReviewsModal'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -109,7 +111,8 @@ export default function App() {
 
         {/* Main Content Multi-Page Routing */}
         <main className="flex-grow">
-          <Routes>
+          <Suspense fallback={<div className="min-h-screen bg-[#050608]" />}>
+            <Routes>
             {/* Home Page */}
             <Route 
               path="/" 
@@ -213,7 +216,8 @@ export default function App() {
                 />
               } 
             />
-          </Routes>
+            </Routes>
+          </Suspense>
         </main>
 
         {/* Global Footer */}
@@ -223,19 +227,27 @@ export default function App() {
           onScrollTo={handleScrollTo}
         />
 
-        {/* Global Overlays & Modals */}
-        <FacturareModal 
-          isOpen={isFacturareOpen} 
-          onClose={() => setIsFacturareOpen(false)} 
-        />
-        <BookingModal 
-          isOpen={isBookingOpen} 
-          onClose={() => setIsBookingOpen(false)} 
-        />
-        <ReviewsModal 
-          isOpen={isReviewsOpen} 
-          onClose={() => setIsReviewsOpen(false)} 
-        />
+        {/* Global Overlays & Modals (mounted only when opened) */}
+        <Suspense fallback={null}>
+          {isFacturareOpen && (
+            <FacturareModal 
+              isOpen={isFacturareOpen} 
+              onClose={() => setIsFacturareOpen(false)} 
+            />
+          )}
+          {isBookingOpen && (
+            <BookingModal 
+              isOpen={isBookingOpen} 
+              onClose={() => setIsBookingOpen(false)} 
+            />
+          )}
+          {isReviewsOpen && (
+            <ReviewsModal 
+              isOpen={isReviewsOpen} 
+              onClose={() => setIsReviewsOpen(false)} 
+            />
+          )}
+        </Suspense>
       </div>
     </BrowserRouter>
   );

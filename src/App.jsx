@@ -1,0 +1,237 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import Lenis from 'lenis';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+import Navbar from './components/Navbar';
+import SocialRail from './components/SocialRail';
+import Footer from './components/Footer';
+import FacturareModal from './components/FacturareModal';
+import BookingModal from './components/BookingModal';
+import ReviewsModal from './components/ReviewsModal';
+import CursorGlow from './components/CursorGlow';
+import ScrollToTop from './components/ScrollToTop';
+
+// Dedicated Pages
+import HomePage from './pages/HomePage';
+import ServicesPage from './pages/ServicesPage';
+import VideoPage from './pages/VideoPage';
+import GalleryPage from './pages/GalleryPage';
+import PricesPage from './pages/PricesPage';
+import VipCardPage from './pages/VipCardPage';
+import ContactPage from './pages/ContactPage';
+
+gsap.registerPlugin(ScrollTrigger);
+
+export default function App() {
+  const [isFacturareOpen, setIsFacturareOpen] = useState(false);
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [isReviewsOpen, setIsReviewsOpen] = useState(false);
+  const lenisRef = useRef(null);
+
+  // Buttery Smooth Momentum Scrolling with Lenis (Klausen & luxury standards)
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.8,
+    });
+
+    lenisRef.current = lenis;
+
+    // Synchronize Lenis scroll position with GSAP ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      lenis.destroy();
+      ScrollTrigger.getAll().forEach(t => t.kill());
+    };
+  }, []);
+
+  // Professional Spring Physics Scroll Progress Bar
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    restDelta: 0.001
+  });
+
+  const handleScrollTo = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(el, { offset: -60, duration: 1.4 });
+      } else {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
+  return (
+    <BrowserRouter>
+      <div className="min-h-screen bg-[#050608] text-zinc-100 flex flex-col relative selection:bg-[#ff2a1a] selection:text-white">
+        {/* Scroll To Top helper on route changes */}
+        <ScrollToTop lenisRef={lenisRef} />
+
+        {/* Interactive Cursor Ambient Glow (Desktop) */}
+        <CursorGlow />
+
+        {/* Top Spring Physics Scroll Progress Indicator */}
+        <motion.div 
+          className="fixed top-0 left-0 right-0 h-[3px] bg-[#ff2a1a] z-[80] origin-left shadow-[0_0_15px_#ff2a1a]"
+          style={{ scaleX }}
+        />
+
+        {/* Top Navbar */}
+        <Navbar 
+          onOpenBooking={() => setIsBookingOpen(true)}
+          onOpenFacturare={() => setIsFacturareOpen(true)}
+          onScrollTo={handleScrollTo}
+        />
+
+        {/* Floating Sidebars */}
+        <SocialRail />
+
+        {/* Main Content Multi-Page Routing */}
+        <main className="flex-grow">
+          <Routes>
+            {/* Home Page */}
+            <Route 
+              path="/" 
+              element={
+                <HomePage 
+                  onOpenBooking={() => setIsBookingOpen(true)}
+                  onOpenFacturare={() => setIsFacturareOpen(true)}
+                  onScrollTo={handleScrollTo}
+                />
+              } 
+            />
+
+            {/* Services Page */}
+            <Route 
+              path="/services" 
+              element={<ServicesPage onOpenBooking={() => setIsBookingOpen(true)} />} 
+            />
+            <Route 
+              path="/servicii" 
+              element={<ServicesPage onOpenBooking={() => setIsBookingOpen(true)} />} 
+            />
+
+            {/* Video Showcase Page */}
+            <Route 
+              path="/video" 
+              element={<VideoPage onOpenBooking={() => setIsBookingOpen(true)} />} 
+            />
+
+            {/* Gallery Page */}
+            <Route 
+              path="/gallery" 
+              element={<GalleryPage onOpenBooking={() => setIsBookingOpen(true)} />} 
+            />
+            <Route 
+              path="/galerie" 
+              element={<GalleryPage onOpenBooking={() => setIsBookingOpen(true)} />} 
+            />
+
+            {/* Prices & Packages Page */}
+            <Route 
+              path="/prices" 
+              element={
+                <PricesPage 
+                  onOpenBooking={() => setIsBookingOpen(true)} 
+                  onOpenFacturare={() => setIsFacturareOpen(true)} 
+                />
+              } 
+            />
+            <Route 
+              path="/preturi" 
+              element={
+                <PricesPage 
+                  onOpenBooking={() => setIsBookingOpen(true)} 
+                  onOpenFacturare={() => setIsFacturareOpen(true)} 
+                />
+              } 
+            />
+            <Route 
+              path="/pachete" 
+              element={
+                <PricesPage 
+                  onOpenBooking={() => setIsBookingOpen(true)} 
+                  onOpenFacturare={() => setIsFacturareOpen(true)} 
+                />
+              } 
+            />
+
+            {/* VIP Card & Loyalty Page */}
+            <Route 
+              path="/vip-card" 
+              element={<VipCardPage onOpenFacturare={() => setIsFacturareOpen(true)} />} 
+            />
+            <Route 
+              path="/card-vip" 
+              element={<VipCardPage onOpenFacturare={() => setIsFacturareOpen(true)} />} 
+            />
+            <Route 
+              path="/card" 
+              element={<VipCardPage onOpenFacturare={() => setIsFacturareOpen(true)} />} 
+            />
+
+            {/* Contact Page */}
+            <Route 
+              path="/contact" 
+              element={
+                <ContactPage 
+                  onOpenFacturare={() => setIsFacturareOpen(true)} 
+                  onOpenBooking={() => setIsBookingOpen(true)} 
+                />
+              } 
+            />
+
+            {/* Fallback to Home */}
+            <Route 
+              path="*" 
+              element={
+                <HomePage 
+                  onOpenBooking={() => setIsBookingOpen(true)}
+                  onOpenFacturare={() => setIsFacturareOpen(true)}
+                  onScrollTo={handleScrollTo}
+                />
+              } 
+            />
+          </Routes>
+        </main>
+
+        {/* Global Footer */}
+        <Footer 
+          onOpenFacturare={() => setIsFacturareOpen(true)}
+          onOpenReviews={() => setIsReviewsOpen(true)}
+          onScrollTo={handleScrollTo}
+        />
+
+        {/* Global Overlays & Modals */}
+        <FacturareModal 
+          isOpen={isFacturareOpen} 
+          onClose={() => setIsFacturareOpen(false)} 
+        />
+        <BookingModal 
+          isOpen={isBookingOpen} 
+          onClose={() => setIsBookingOpen(false)} 
+        />
+        <ReviewsModal 
+          isOpen={isReviewsOpen} 
+          onClose={() => setIsReviewsOpen(false)} 
+        />
+      </div>
+    </BrowserRouter>
+  );
+}

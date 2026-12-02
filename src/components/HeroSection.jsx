@@ -50,6 +50,34 @@ export default function HeroSection({ onOpenBooking, onScrollTo }) {
         <div className="md:hidden absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050608] via-[#050608]/60 to-transparent" />
         <div className="md:hidden absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#050608]/60 to-transparent" />
 
+        {/* Mobile Compact Animated Rotating Stamp Badge over Wash Bucket */}
+        <div
+          aria-hidden="true"
+          className="md:hidden absolute left-[3.5%] bottom-[6%] z-20 flex items-center justify-center w-[58px] h-[58px] rounded-full drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)]"
+        >
+          <svg viewBox="0 0 140 140" className="w-full h-full animate-spin-slow">
+            <defs>
+              <path
+                id="karuselBadgeCirclePathMobile"
+                d="M 70, 70 m -58, 0 a 58,58 0 1,1 116,0 a 58,58 0 1,1 -116,0"
+              />
+            </defs>
+            <circle cx="12" cy="70" r="3.4" fill="#ffffff" />
+            <circle cx="99" cy="19.77" r="3.4" fill="#ffffff" />
+            <circle cx="99" cy="120.23" r="3.4" fill="#ffffff" />
+            <text fill="#ffffff" fontSize="9.2" fontWeight="700" letterSpacing="1.05" textAnchor="middle" dominantBaseline="central" className="uppercase">
+              <textPath href="#karuselBadgeCirclePathMobile" startOffset="16.67%">KARUSEL AUTO SPA</textPath>
+            </text>
+            <text fill="#ffffff" fontSize="9.2" fontWeight="700" letterSpacing="1.05" textAnchor="middle" dominantBaseline="central" className="uppercase">
+              <textPath href="#karuselBadgeCirclePathMobile" startOffset="50%">KARUSEL AUTO SPA</textPath>
+            </text>
+            <text fill="#ffffff" fontSize="9.2" fontWeight="700" letterSpacing="1.05" textAnchor="middle" dominantBaseline="central" className="uppercase">
+              <textPath href="#karuselBadgeCirclePathMobile" startOffset="83.33%">KARUSEL AUTO SPA</textPath>
+            </text>
+          </svg>
+          <span className="absolute w-[18px] h-[18px] rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.45)]" />
+        </div>
+
         {/* Tablet/Desktop subtle center legibility shadow (keeps video bright and vibrant) */}
         <div className="hidden md:block absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(5,6,8,0.28)_0%,_rgba(5,6,8,0.05)_55%,_transparent_100%)]" />
 
@@ -72,9 +100,9 @@ export default function HeroSection({ onOpenBooking, onScrollTo }) {
         initial={{ opacity: 0, scale: 0.85 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="hidden md:flex group absolute left-8 lg:left-16 xl:left-24 bottom-7 lg:bottom-11 z-20 items-center justify-center w-28 h-28 lg:w-[136px] lg:h-[136px] rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff2a1a] drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]"
+        className="hidden md:flex group absolute left-[3.5%] lg:left-[4.2%] xl:left-[4.8%] bottom-10 lg:bottom-[8.5%] xl:bottom-[9%] z-20 items-center justify-center w-32 h-32 lg:w-[152px] lg:h-[152px] xl:w-[164px] xl:h-[164px] rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff2a1a] drop-shadow-[0_4px_20px_rgba(0,0,0,0.88)]"
       >
-        {/* Rotating Circular Text Ring (exact 120° symmetric spacing with clean dot gaps) */}
+        {/* Rotating Circular Text Ring (exact 120° symmetric spacing with airy ring gap) */}
         <svg
           viewBox="0 0 140 140"
           className="w-full h-full animate-spin-slow group-hover:[animation-duration:8s] transition-transform duration-500"
@@ -83,19 +111,19 @@ export default function HeroSection({ onOpenBooking, onScrollTo }) {
           <defs>
             <path
               id="karuselBadgeCirclePath"
-              d="M 70, 70 m -55, 0 a 55,55 0 1,1 110,0 a 55,55 0 1,1 -110,0"
+              d="M 70, 70 m -58, 0 a 58,58 0 1,1 116,0 a 58,58 0 1,1 -116,0"
             />
           </defs>
           {/* 3 evenly-spaced crisp white separator dots at exact 120° intervals */}
-          <circle cx="15" cy="70" r="2.8" fill="#ffffff" />
-          <circle cx="97.5" cy="22.37" r="2.8" fill="#ffffff" />
-          <circle cx="97.5" cy="117.63" r="2.8" fill="#ffffff" />
+          <circle cx="12" cy="70" r="3.2" fill="#ffffff" />
+          <circle cx="99" cy="19.77" r="3.2" fill="#ffffff" />
+          <circle cx="99" cy="120.23" r="3.2" fill="#ffffff" />
 
           <text
             fill="#ffffff"
-            fontSize="8.3"
+            fontSize="8.8"
             fontWeight="700"
-            letterSpacing="0.85"
+            letterSpacing="1.1"
             textAnchor="middle"
             dominantBaseline="central"
             className="uppercase select-none"
@@ -106,9 +134,9 @@ export default function HeroSection({ onOpenBooking, onScrollTo }) {
           </text>
           <text
             fill="#ffffff"
-            fontSize="8.3"
+            fontSize="8.8"
             fontWeight="700"
-            letterSpacing="0.85"
+            letterSpacing="1.1"
             textAnchor="middle"
             dominantBaseline="central"
             className="uppercase select-none"
@@ -119,9 +147,9 @@ export default function HeroSection({ onOpenBooking, onScrollTo }) {
           </text>
           <text
             fill="#ffffff"
-            fontSize="8.3"
+            fontSize="8.8"
             fontWeight="700"
-            letterSpacing="0.85"
+            letterSpacing="1.1"
             textAnchor="middle"
             dominantBaseline="central"
             className="uppercase select-none"
@@ -132,10 +160,10 @@ export default function HeroSection({ onOpenBooking, onScrollTo }) {
           </text>
         </svg>
 
-        {/* Solid Pure White Center Disc */}
+        {/* Solid Pure White Center Disc with Wide Airy Gap */}
         <span
           aria-hidden="true"
-          className="absolute w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white shadow-[0_0_22px_rgba(255,255,255,0.45)] group-hover:scale-110 group-hover:shadow-[0_0_28px_rgba(255,42,26,0.65)] transition-all duration-300"
+          className="absolute w-11 h-11 lg:w-[50px] lg:h-[50px] xl:w-[54px] xl:h-[54px] rounded-full bg-white shadow-[0_0_24px_rgba(255,255,255,0.45)] group-hover:scale-110 group-hover:shadow-[0_0_28px_rgba(255,42,26,0.65)] transition-all duration-300"
         />
       </motion.button>
 

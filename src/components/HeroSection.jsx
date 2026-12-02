@@ -13,8 +13,7 @@ export default function HeroSection({ onOpenBooking, onScrollTo, heroReady = tru
     offset: ['start start', 'end start']
   });
 
-  const carY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : 70]);
-  const carScale = useTransform(scrollYProgress, [0, 1], [1, prefersReduced ? 1 : 1.05]);
+  const carY = useTransform(scrollYProgress, [0, 1], [0, prefersReduced ? 0 : 48]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, prefersReduced ? 1 : 0]);
   const contentY = useTransform(scrollYProgress, [0, 0.72], [0, prefersReduced ? 0 : -24]);
 
@@ -24,14 +23,11 @@ export default function HeroSection({ onOpenBooking, onScrollTo, heroReady = tru
       ref={containerRef}
       className="relative md:min-h-[640px] lg:min-h-screen pt-[60px] md:pt-24 pb-10 md:pb-12 flex flex-col justify-start md:justify-center overflow-hidden bg-[#050608]"
     >
-      {/* Responsive Studio Video with Smooth Clip-Path Opening Reveal & Slow Cinematic Zoom:
+      {/* Responsive Studio Video (Rock-solid, zero sub-pixel scale jitter):
           - Mobile (< md): True 16:9 widescreen uncropped video showing full Porsche, foam cannon & studio lights
-          - Tablet & Desktop (md+): Full-bleed cinematic studio background with smooth scroll parallax */}
+          - Tablet & Desktop (md+): Full-bleed cinematic studio background with gentle scroll parallax */}
       <motion.div
-        style={{ y: carY, scale: carScale }}
-        initial={prefersReduced ? false : { clipPath: 'inset(3% 0% 3% 0%)', opacity: 0.7 }}
-        animate={heroReady ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 } : undefined}
-        transition={{ duration: 1.05, ease: LUXURY_EASE }}
+        style={{ y: carY }}
         className="relative w-full aspect-video md:aspect-auto md:absolute md:inset-0 pointer-events-none select-none z-0 overflow-hidden bg-[#050608]"
       >
         <video
@@ -41,7 +37,7 @@ export default function HeroSection({ onOpenBooking, onScrollTo, heroReady = tru
           playsInline
           preload="auto"
           poster="/images/red_theme/vid_frame_01.jpg"
-          className="w-full h-full object-cover object-center opacity-100 brightness-110 contrast-105 saturate-110 animate-hero-zoom"
+          className="w-full h-full object-cover object-center opacity-100 brightness-110 contrast-105 saturate-110"
         >
           <source src="/videos/hero-red-video.mp4" type="video/mp4" />
           <img

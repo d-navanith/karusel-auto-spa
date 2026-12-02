@@ -158,20 +158,8 @@
   transform-origin: left center;
 }
 
-/* Slow restrained cinematic hero background breathing zoom */
-@keyframes heroSlowZoom {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.045); }
-  100% { transform: scale(1); }
-}
-.animate-hero-zoom {
-  animation: heroSlowZoom 22s ease-in-out infinite;
-  will-change: transform;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-spin-slow,
-  .animate-hero-zoom,
   .animate-ticker,
   .animate-logo-marquee,
   .animate-pulse-glow {
